@@ -167,13 +167,15 @@ footer{padding:2.2rem 0 3rem;font-size:.9rem;color:var(--muted)}
           <div><label for="seat">Coach and berth</label><input id="seat" name="seat" type="text" placeholder="S4 / 45"></div>
           <div class="full"><label for="need">What would help most?</label><select id="need" name="need" required><option value="">Choose</option><option>I need a lower berth</option><option>I want to sit with my group</option><option>I’d like a different berth type</option><option>I’m happy to swap to help someone</option></select></div>
           <div><label for="group">People travelling together</label><input id="group" name="group" type="number" min="1" max="10" value="1"></div>
-          <div><fieldset><legend>Matching preference</legend><label class="chk"><input type="checkbox" name="women" value="yes">Match me only with women or families</label></fieldset></div>
+          <div><label for="as">I’m travelling as (optional)</label><select id="as" name="as"><option value="">Prefer not to say</option><option>Woman travelling alone</option><option>Family or group</option><option>Man travelling alone</option></select></div>
+          <div><label for="pref">Who would you like to swap with? (optional)</label><select id="pref" name="pref"><option value="">Anyone</option><option>Women or families</option></select></div>
+          <p class="hint full">These two answers are only used to pick a comfortable match. We try to honour your preference, but we can’t verify what people tell us, and your match never sees your answers.</p>
           <fieldset class="full"><legend>Would you also use any of these? (optional)</legend>
             <label class="chk"><input type="checkbox" name="interests" value="station cab">Shared cab from the station</label>
             <label class="chk"><input type="checkbox" name="interests" value="senior help">Help for seniors travelling alone</label>
             <label class="chk"><input type="checkbox" name="interests" value="waitlist alternatives">Alternatives if my ticket stays waitlisted</label>
           </fieldset>
-          <div class="full"><label class="chk"><input type="checkbox" name="consent" value="yes" required><span>I’m 18 or older. Seat-Switch may store these details until 31 January 2027, only to match me with another passenger, and may share my first name, coach and berth with my match. I understand no money is involved and I’ll tell the TTE before swapping.</span></label></div>
+          <div class="full"><label class="chk"><input type="checkbox" name="consent" value="yes" required><span>I’m 18 or older. Seat-Switch may store these details until 31 January 2027, only to match me with another passenger, and may share my first name, coach and berth with my match. Any optional “travelling as” and preference answers are used only for matching and never shown to my match. I understand no money is involved and I’ll tell the TTE before swapping.</span></label></div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="src" value="direct">
         </div>
