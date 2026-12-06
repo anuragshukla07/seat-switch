@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seat-Switch: swap train berths with a fellow passenger</title>
+<meta name="description" content="Free pilot for Bengaluru–Kerala trains. Seat-Switch introduces passengers who agree to swap berths, so families sit together and seniors get lower berths.">
+<meta property="og:title" content="Seat-Switch: swap train berths with a fellow passenger">
+<meta property="og:description" content="Free pilot for Bengaluru–Kerala trains. Sit together, get a lower berth, help someone else get one.">
+<meta name="theme-color" content="#EAF1F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚆%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--chalk:#EAF1F2;--paper:#F8FBFB;--ink:#12303F;--muted:#4B6572;--coach:#2C5E8A;--amber:#F2A900;--green:#17704A;--maroon:#8C2F39;--line:#C9D8DC}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--chalk);color:var(--ink);font:1.0625rem/1.7 "Source Serif 4",Georgia,serif}
+h1,h2,h3,button,label,legend,summary,.sans{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;margin:0 0 .6em;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,6.4vw,4.3rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--coach)}
+:focus-visible{outline:3px solid var(--coach);outline-offset:2px}
+.wrap{width:min(1080px,92vw);margin:0 auto}
+.band{padding:clamp(3rem,8vw,5.5rem) 0}
+.band.alt{background:var(--paper);border-block:1px solid var(--line)}
+.muted{color:var(--muted)}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;font:800 1.15rem "Bricolage Grotesque",sans-serif}
+.brand a{font-weight:500;font-size:.95rem}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding:clamp(1.5rem,5vw,3.5rem) 0 clamp(3rem,7vw,5rem)}
+.btn{display:inline-block;background:var(--ink);color:#fff;font:700 1.05rem "Bricolage Grotesque",sans-serif;padding:.9rem 1.5rem;border:0;border-radius:6px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--coach)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:.5rem}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn[disabled]{opacity:.6;cursor:wait}
+.ctas{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.ctas .btn.ghost{margin-left:0}
+/* hero diagram */
+.bayCard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.frame{fill:#DCE8EB;stroke:var(--ink);stroke-width:2}
+.berths rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.berths .mine{stroke:var(--coach);stroke-width:2.5}
+.bl{font:600 11px "Bricolage Grotesque",sans-serif;fill:var(--muted)}
+.pax{transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.pax circle{fill:var(--maroon)}
+.pax text{font:700 12px "Bricolage Grotesque",sans-serif;fill:var(--ink)}
+.pax .i{fill:#fff;text-anchor:middle}
+.swapped #pN{transform:translate(0,160px)}
+.swapped #pA{transform:translate(0,-160px)}
+.bayRow{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:.6rem}
+.tag{display:inline-block;font:700 .85rem "Bricolage Grotesque",sans-serif;padding:.25rem .7rem;border-radius:99px;background:var(--amber);color:var(--ink)}
+.tag.ok{background:var(--green);color:#fff}
+.bayRow button{font:700 .95rem "Bricolage Grotesque",sans-serif;background:none;border:2px solid var(--ink);border-radius:6px;padding:.4rem .9rem;cursor:pointer;color:var(--ink)}
+.cap{font-size:.95rem;margin:.7rem 0 0;color:var(--muted);min-height:3.4em}
+/* situations */
+.stubs{display:grid;gap:1rem;margin-top:1.8rem}
+.stub{display:grid;grid-template-columns:minmax(8rem,11rem) 1fr;gap:1.2rem;align-items:center;background:var(--paper);border:1px solid var(--line);border-left:8px solid var(--coach);border-radius:6px;padding:1rem 1.3rem}
+.band.alt .stub{background:var(--chalk)}
+.stub b{font:800 1.25rem/1.15 "Bricolage Grotesque",sans-serif}
+.stub p{margin:0}
+/* steps */
+.steps{list-style:none;counter-reset:s;padding:0;margin:1.8rem 0 0;display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr)}
+.steps li{counter-increment:s;border-top:4px solid var(--ink);padding-top:.8rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:#fff;font:700 1rem "Bricolage Grotesque",sans-serif;margin-bottom:.6rem}
+.steps h3{font-size:1.3rem}
+.steps p{font-size:1rem}
+.rules{columns:2;column-gap:2.5rem;padding-left:1.2rem;margin:1.5rem 0 0}
+.rules li{break-inside:avoid;margin-bottom:.7rem}
+/* form */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(1.2rem,4vw,2.2rem);margin-top:1.5rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem}
+.full{grid-column:1/-1}
+label,legend{display:block;font-weight:700;font-size:.95rem;margin-bottom:.3rem;padding:0}
+input[type=text],input[type=email],input[type=date],input[type=number],select{width:100%;font:1rem "Source Serif 4",serif;padding:.7rem .8rem;border:1.5px solid #9DB3BB;border-radius:6px;background:#fff;color:var(--ink)}
+fieldset{border:0;margin:0;padding:0}
+.chk{display:flex;gap:.6rem;align-items:flex-start;font:400 .98rem/1.5 "Source Serif 4",serif;margin:.35rem 0}
+.chk input{margin-top:.3rem;width:1.1rem;height:1.1rem;flex:none}
+.hint{font-size:.88rem;color:var(--muted);margin:.25rem 0 0}
+.hp{position:absolute;left:-9999px}
+.note,.err{margin:.9rem 0 0;font-weight:600}
+.err{color:#A12A2A}
+#done{text-align:left}
+details{border-top:1px solid var(--line);padding:.9rem 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;font-size:1.1rem;cursor:pointer}
+details p{margin:.6rem 0 0}
+footer{padding:2.2rem 0 3rem;font-size:.9rem;color:var(--muted)}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.rules{columns:1}.grid{grid-template-columns:1fr}.stub{grid-template-columns:1fr;gap:.4rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pax{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap brand"><span>Seat-Switch</span><a href="#join">Join the pilot</a></header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>Sit together. Sleep well. Swap berths with a fellow passenger.</h1>
+    <p>Seat-Switch introduces train passengers who both agree to exchange berths, so families sit together and seniors get lower berths. It’s free, and we’re starting with Bengaluru–Kerala trains this holiday season.</p>
+    <div class="ctas"><a class="btn" href="#join">Join the pilot</a><a class="btn ghost" href="#how">How a swap works</a></div>
+  </div>
+  <div class="bayCard" id="bay">
+    <svg viewBox="0 0 360 250" role="img" aria-label="A sleeper coach bay with eight berths. Mrs Nair on upper berth 3 and Arjun on lower berth 1 exchange places.">
+      <rect x="2" y="2" width="356" height="246" rx="14" class="frame"/>
+      <g class="berths">
+        <rect class="mine" x="14" y="14" width="104" height="62" rx="6"/><rect x="14" y="94" width="104" height="62" rx="6"/><rect class="mine" x="14" y="174" width="104" height="62" rx="6"/>
+        <rect x="150" y="14" width="104" height="62" rx="6"/><rect x="150" y="94" width="104" height="62" rx="6"/><rect x="150" y="174" width="104" height="62" rx="6"/>
+        <rect x="272" y="14" width="74" height="62" rx="6"/><rect x="272" y="174" width="74" height="62" rx="6"/>
+      </g>
+      <g class="bl"><text x="22" y="30">3 Upper</text><text x="22" y="110">2 Middle</text><text x="22" y="190">1 Lower</text>
+        <text x="158" y="30">6 Upper</text><text x="158" y="110">5 Middle</text><text x="158" y="190">4 Lower</text>
+        <text x="280" y="30">8 Side up</text><text x="280" y="190">7 Side low</text></g>
+      <g class="pax" id="pN"><circle cx="38" cy="54" r="15"/><text class="i" x="38" y="58">N</text><text x="60" y="58">Mrs Nair</text></g>
+      <g class="pax" id="pA"><circle cx="38" cy="214" r="15"/><text class="i" x="38" y="218">A</text><text x="60" y="218">Arjun</text></g>
+    </svg>
+    <div class="bayRow"><span class="tag" id="st">Request open</span><button type="button" id="swapBtn" aria-pressed="false">Swap berths</button></div>
+    <p class="cap" id="cap" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Every overnight traveller knows these situations</h2>
+    <p>Right now the fix is asking strangers one by one, late at night, with the train already moving. We make that ask earlier and easier.</p>
+    <div class="stubs">
+      <div class="stub"><b>Upper berth 3</b><p>Mrs Nair is 68. An upper berth was all that was left when her son booked. She will ask the first friendly face she sees.</p></div>
+      <div class="stub"><b>Coaches S4, S6 and S9</b><p>A family of four booked late. Two parents, two kids, three coaches, one long night.</p></div>
+      <div class="stub"><b>Side lower 7</b><p>A woman travelling alone would feel better among families. Someone nearby wouldn’t mind trading.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How a swap works</h2>
+    <ol class="steps">
+      <li><h3>Tell us your berth</h3><p>Train, date, coach and berth, plus what would make your journey better.</p></li>
+      <li><h3>We find a match</h3><p>We look for a passenger on the same train who wants the opposite and email you both.</p></li>
+      <li><h3>You both say yes</h3><p>Reply to confirm, swap on the train, and tell the TTE before you move.</p></li>
+    </ol>
+    <ul class="rules">
+      <li>Swaps are always free. We never sell or move seats for money.</li>
+      <li>We share only your first name, coach and berth with your match.</li>
+      <li>We never ask for your PNR, ID or phone number.</li>
+      <li>You can ask us to delete your details at any time.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="join">
+  <div class="wrap">
+    <h2>Join the Bengaluru–Kerala pilot</h2>
+    <p>Tell us about your next trip. We match by train and date, so the more exact you are, the better your chances. Haven’t booked yet? Leave the berth blank.</p>
+    <div class="card">
+      <form id="f" novalidate>
+        <div class="grid">
+          <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          <div><label for="first">First name</label><input id="first" name="first" type="text" required autocomplete="given-name"></div>
+          <div><label for="train">Train number or name</label><input id="train" name="train" type="text" required></div>
+          <div><label for="date">Date of journey</label><input id="date" name="date" type="date" required></div>
+          <div><label for="from">Boarding station</label><input id="from" name="from" type="text" required></div>
+          <div><label for="to">Destination station</label><input id="to" name="to" type="text" required></div>
+          <div><label for="cls">Class</label><select id="cls" name="cls" required><option value="">Choose</option><option>Sleeper (SL)</option><option>3AC</option><option>3 Economy</option><option>2AC</option><option>Chair car</option></select></div>
+          <div><label for="seat">Coach and berth</label><input id="seat" name="seat" type="text" placeholder="S4 / 45"></div>
+          <div class="full"><label for="need">What would help most?</label><select id="need" name="need" required><option value="">Choose</option><option>I need a lower berth</option><option>I want to sit with my group</option><option>I’d like a different berth type</option><option>I’m happy to swap to help someone</option></select></div>
+          <div><label for="group">People travelling together</label><input id="group" name="group" type="number" min="1" max="10" value="1"></div>
+          <div><fieldset><legend>Matching preference</legend><label class="chk"><input type="checkbox" name="women" value="yes">Match me only with women or families</label></fieldset></div>
+          <fieldset class="full"><legend>Would you also use any of these? (optional)</legend>
+            <label class="chk"><input type="checkbox" name="interests" value="station cab">Shared cab from the station</label>
+            <label class="chk"><input type="checkbox" name="interests" value="senior help">Help for seniors travelling alone</label>
+            <label class="chk"><input type="checkbox" name="interests" value="waitlist alternatives">Alternatives if my ticket stays waitlisted</label>
+          </fieldset>
+          <div class="full"><label class="chk"><input type="checkbox" name="consent" value="yes" required><span>I’m 18 or older. Seat-Switch may store these details until 31 January 2027, only to match me with another passenger, and may share my first name, coach and berth with my match. I understand no money is involved and I’ll tell the TTE before swapping.</span></label></div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="src" value="direct">
+        </div>
+        <p class="hint">Questions or deletion requests: <a href="mailto:hello@seat-switch.example">hello@seat-switch.example</a></p>
+        <button class="btn" type="submit">Join the pilot</button>
+        <p id="msg" role="status"></p>
+      </form>
+      <div id="done" hidden>
+        <h3>You’re on the list.</h3>
+        <p>If we find a compatible passenger on your train, we’ll email you both. Know someone travelling between Bengaluru and Kerala? More passengers on the same trains means more matches.</p>
+        <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is swapping berths allowed?</summary><p>Passengers can exchange berths when both agree, and the TTE has the final say, so tell them before you move. We only make introductions. We don’t sell, transfer or guarantee any seat.</p></details>
+    <details><summary>Is it free?</summary><p>Yes. The pilot is free, and we will never charge for a swap.</p></details>
+    <details><summary>What if you can’t find a match?</summary><p>We’ll tell you in good time before your journey. Matches depend on other passengers on your train and date joining, which is why sharing helps.</p></details>
+    <details><summary>Who sees my details?</summary><p>Only Seat-Switch. Your match sees your first name, coach and berth. We delete everything after the pilot ends on 31 January 2027.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><p>Seat-Switch is an independent pilot, not affiliated with IRCTC or Indian Railways. We don’t sell tickets or seats.</p></footer>
+
+<script>
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxxO-_r8oufpr3qdJskwgXB31oAq5WCfliudQ3ZAMeRQr10LCVj98M95d44B6jbA1Si/exec';
+const bay=document.getElementById('bay'),btn=document.getElementById('swapBtn'),cap=document.getElementById('cap'),st=document.getElementById('st');
+let on=false;
+function setSwap(v){on=v;bay.classList.toggle('swapped',v);btn.textContent=v?'Undo swap':'Swap berths';btn.setAttribute('aria-pressed',v);st.className='tag'+(v?' ok':'');st.textContent=v?'Matched':'Request open';cap.textContent=v?'Both said yes by email. Mrs Nair now has a lower berth, Arjun has an upper one, and they told the TTE.':'Mrs Nair, 68, has upper berth 3. Arjun has lower berth 1 and is happy with either.';}
+btn.onclick=()=>setSwap(!on);
+setSwap(false);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>setSwap(true),1400);
+
+const f=document.getElementById('f'),msg=document.getElementById('msg'),E=f.elements;
+E.src.value=new URLSearchParams(location.search).get('src')||'direct';
+E.date.min=new Date().toISOString().slice(0,10);
+document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('Swapping train berths with a fellow passenger? Join the Seat-Switch pilot: '+location.origin+'/?src=share');
+f.onsubmit=async e=>{
+  e.preventDefault();msg.className='';msg.textContent='';
+  if(!f.checkValidity()){f.reportValidity();return}
+  if(ENDPOINT.startsWith('PASTE')){msg.className='note';msg.textContent='Preview only: add your Apps Script URL in index.html to save signups.';return}
+  const b=f.querySelector('button[type=submit]'),d=new FormData(f),body=new URLSearchParams();
+  for(const k of new Set(d.keys()))body.set(k,d.getAll(k).join(', '));
+  b.disabled=true;b.textContent='Sending…';
+  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body});f.hidden=true;document.getElementById('done').hidden=false;}
+  catch{msg.className='err';msg.textContent='We couldn’t send that. Check your connection and try again.';b.disabled=false;b.textContent='Join the pilot';}
+};
+</script>
+</body>
+</html>
