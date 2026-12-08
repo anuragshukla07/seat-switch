@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seat-Switch: swap train berths with a fellow passenger</title>
-<meta name="description" content="Free pilot for Bengaluru–Kerala trains. Seat-Switch introduces passengers who agree to swap berths, so families sit together and seniors get lower berths.">
+<meta name="description" content="Free pilot for Prayagraj–Delhi premium trains. Seat-Switch introduces passengers who agree to swap berths, so families sit together and seniors get lower berths.">
 <meta property="og:title" content="Seat-Switch: swap train berths with a fellow passenger">
-<meta property="og:description" content="Free pilot for Bengaluru–Kerala trains. Sit together, get a lower berth, help someone else get one.">
+<meta property="og:description" content="Free pilot for Prayagraj–Delhi premium trains. Sit together, get a lower berth, help someone else get one.">
 <meta name="theme-color" content="#EAF1F2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚆%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,7 +134,7 @@ input:focus,select:focus{border-color:var(--coach);box-shadow:0 0 0 4px rgba(44,
 <section class="wrap hero">
   <div>
     <h1>Sit together. Sleep well. Swap berths with a fellow passenger.</h1>
-    <p>Seat-Switch introduces train passengers who both agree to exchange berths, so families sit together and seniors get lower berths. It’s free, and we’re starting with Bengaluru–Kerala trains this holiday season.</p>
+    <p>Seat-Switch introduces train passengers who both agree to exchange berths, so families sit together and seniors get lower berths. It’s free, and we’re starting with Rajdhani and Vande Bharat trains between Prayagraj and Delhi, in time for the Magh Mela rush.</p>
     <div class="ctas"><a class="btn" href="#join">Join the pilot</a><a class="btn ghost" href="#how">How a swap works</a></div>
   </div>
   <div class="bayCard" id="bay">
@@ -165,7 +165,7 @@ input:focus,select:focus{border-color:var(--coach);box-shadow:0 0 0 4px rgba(44,
     <p>Right now the fix is asking strangers one by one, late at night, with the train already moving. We make that ask earlier and easier.</p>
     <div class="stubs">
       <div class="stub"><b>Upper berth 3</b><p>Mrs Nair is 68. An upper berth was all that was left when her son booked. She will ask the first friendly face she sees.</p></div>
-      <div class="stub"><b>Coaches S4, S6 and S9</b><p>A family of four booked late. Two parents, two kids, three coaches, one long night.</p></div>
+      <div class="stub"><b>Coaches B2, B4 and B7</b><p>A family of four booked late. Two parents, two kids, three coaches, one long night.</p></div>
       <div class="stub"><b>Side lower 7</b><p>A woman travelling alone would feel better among families. Someone nearby wouldn’t mind trading.</p></div>
     </div>
   </div>
@@ -190,19 +190,19 @@ input:focus,select:focus{border-color:var(--coach);box-shadow:0 0 0 4px rgba(44,
 
 <section class="band alt" id="join">
   <div class="wrap">
-    <h2>Join the Bengaluru–Kerala pilot</h2>
+    <h2>Join the Prayagraj–Delhi pilot</h2>
     <p>Tell us about your next trip. We match by train and date, so the more exact you are, the better your chances. Haven’t booked yet? Leave the berth blank.</p>
     <div class="card">
       <form id="f" novalidate>
         <div class="grid">
           <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
           <div><label for="first">First name</label><input id="first" name="first" type="text" required autocomplete="given-name"></div>
-          <div><label for="train">Train number or name</label><input id="train" name="train" type="text" required></div>
+          <div><label for="train">Your train</label><select id="train" name="train" required><option value="">Choose your train</option><optgroup label="Rajdhani"><option>12423 Dibrugarh Rajdhani (Prayagraj → New Delhi)</option><option>12424 Dibrugarh Rajdhani (New Delhi → Prayagraj)</option></optgroup><optgroup label="Vande Bharat"><option>22435 Vande Bharat (Prayagraj → New Delhi)</option><option>22436 Vande Bharat (New Delhi → Prayagraj)</option></optgroup><option>Another premium train on this route</option></select></div>
           <div><label for="date">Date of journey</label><input id="date" name="date" type="date" required></div>
-          <div><label for="from">Boarding station</label><input id="from" name="from" type="text" required></div>
-          <div><label for="to">Destination station</label><input id="to" name="to" type="text" required></div>
-          <div><label for="cls">Class</label><select id="cls" name="cls" required><option value="">Choose</option><option>Sleeper (SL)</option><option>3AC</option><option>3 Economy</option><option>2AC</option><option>Chair car</option></select></div>
-          <div><label for="seat">Coach and berth</label><input id="seat" name="seat" type="text" placeholder="S4 / 45"></div>
+          <div><label for="from">Boarding station</label><input id="from" name="from" type="text" placeholder="e.g. Prayagraj Jn" required></div>
+          <div><label for="to">Destination station</label><input id="to" name="to" type="text" placeholder="e.g. New Delhi" required></div>
+          <div><label for="cls">Class</label><select id="cls" name="cls" required><option value="">Choose</option><option>1AC</option><option>2AC</option><option>3AC</option><option>Chair car (CC)</option><option>Executive chair (EC)</option></select></div>
+          <div><label for="seat">Coach and berth</label><input id="seat" name="seat" type="text" placeholder="B2 / 45 or C3 / 45"></div>
           <div class="full"><label for="need">What would help most?</label><select id="need" name="need" required><option value="">Choose</option><option>I need a lower berth</option><option>I want to sit with my group</option><option>I’d like a different berth type</option><option>I’m happy to swap to help someone</option></select></div>
           <div><label for="group">People travelling together</label><input id="group" name="group" type="number" min="1" max="10" value="1"></div>
           <div><label for="as">I’m travelling as (optional)</label><select id="as" name="as"><option value="">Prefer not to say</option><option>Woman travelling alone</option><option>Family or group</option><option>Man travelling alone</option></select></div>
@@ -213,7 +213,7 @@ input:focus,select:focus{border-color:var(--coach);box-shadow:0 0 0 4px rgba(44,
             <label class="chk"><input type="checkbox" name="interests" value="senior help">Help for seniors travelling alone</label>
             <label class="chk"><input type="checkbox" name="interests" value="waitlist alternatives">Alternatives if my ticket stays waitlisted</label>
           </fieldset>
-          <div class="full"><label class="chk"><input type="checkbox" name="consent" value="yes" required><span>I’m 18 or older. Seat-Switch may store these details until 31 January 2027, only to match me with another passenger, and may share my first name, coach and berth with my match. Any optional “travelling as” and preference answers are used only for matching and never shown to my match. I understand no money is involved and I’ll tell the TTE before swapping.</span></label></div>
+          <div class="full"><label class="chk"><input type="checkbox" name="consent" value="yes" required><span>I’m 18 or older. Seat-Switch may store these details until 31 March 2027, only to match me with another passenger, and may share my first name, coach and berth with my match. Any optional “travelling as” and preference answers are used only for matching and never shown to my match. I understand no money is involved and I’ll tell the TTE before swapping.</span></label></div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="src" value="direct">
         </div>
@@ -224,7 +224,7 @@ input:focus,select:focus{border-color:var(--coach);box-shadow:0 0 0 4px rgba(44,
       <div id="done" hidden>
         <svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" pathLength="1"/><path d="M14 27l8 8 16-17" pathLength="1"/></svg>
         <h3>You’re on the list.</h3>
-        <p>If we find a compatible passenger on your train, we’ll email you both. Know someone travelling between Bengaluru and Kerala? More passengers on the same trains means more matches.</p>
+        <p>If we find a compatible passenger on your train, we’ll email you both. Know someone travelling between Prayagraj and Delhi? More passengers on the same trains means more matches.</p>
         <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
       </div>
     </div>
@@ -237,7 +237,7 @@ input:focus,select:focus{border-color:var(--coach);box-shadow:0 0 0 4px rgba(44,
     <details><summary>Is swapping berths allowed?</summary><p>Passengers can exchange berths when both agree, and the TTE has the final say, so tell them before you move. We only make introductions. We don’t sell, transfer or guarantee any seat.</p></details>
     <details><summary>Is it free?</summary><p>Yes. The pilot is free, and we will never charge for a swap.</p></details>
     <details><summary>What if you can’t find a match?</summary><p>We’ll tell you in good time before your journey. Matches depend on other passengers on your train and date joining, which is why sharing helps.</p></details>
-    <details><summary>Who sees my details?</summary><p>Only Seat-Switch. Your match sees your first name, coach and berth. We delete everything after the pilot ends on 31 January 2027.</p></details>
+    <details><summary>Who sees my details?</summary><p>Only Seat-Switch. Your match sees your first name, coach and berth. We delete everything after the pilot ends on 31 March 2027.</p></details>
   </div>
 </section>
 </main>
@@ -245,7 +245,7 @@ input:focus,select:focus{border-color:var(--coach);box-shadow:0 0 0 4px rgba(44,
 <footer class="wrap"><p>Seat-Switch is an independent pilot, not affiliated with IRCTC or Indian Railways. We don’t sell tickets or seats.</p></footer>
 
 <script>
-const ENDPOINT='PASTE_APPS_SCRIPT_WEB_APP_URL';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxxO-_r8oufpr3qdJskwgXB31oAq5WCfliudQ3ZAMeRQr10LCVj98M95d44B6jbA1Si/exec';
 const bay=document.getElementById('bay'),btn=document.getElementById('swapBtn'),cap=document.getElementById('cap'),st=document.getElementById('st');
 let on=false;
 function setSwap(v){on=v;bay.classList.toggle('swapped',v);btn.textContent=v?'Undo swap':'Swap berths';btn.setAttribute('aria-pressed',v);st.className='tag'+(v?' ok':'');st.textContent=v?'Matched':'Request open';cap.textContent=v?'Both said yes by email. Mrs Nair now has a lower berth, Arjun has an upper one, and they told the TTE.':'Mrs Nair, 68, has upper berth 3. Arjun has lower berth 1 and is happy with either.';}
