@@ -192,8 +192,8 @@ footer{background:var(--navy);color:var(--dmut);padding:2rem 0 2.6rem;font-size:
 
 <section class="band" id="trains">
   <div class="wrap">
-    <h2>Pilot trains</h2>
-    <p class="sub">We’re starting with four premium services. Schedules can change during the Magh Mela, so always check IRCTC before you travel.</p>
+    <h2>Works on any train between Prayagraj and Delhi</h2>
+    <p class="sub">These four premium services are where we expect the most early matches. Schedules can change during the Magh Mela, so always check IRCTC before you travel.</p>
     <div class="tg">
       <article class="tr"><small>Rajdhani</small><b>12423 Dibrugarh Rajdhani</b><span>Prayagraj → New Delhi</span><div class="chips"><i>1AC</i><i>2AC</i><i>3AC</i></div><p>Lower-berth swaps are matched automatically.</p></article>
       <article class="tr"><small>Rajdhani</small><b>12424 Dibrugarh Rajdhani</b><span>New Delhi → Prayagraj</span><div class="chips"><i>1AC</i><i>2AC</i><i>3AC</i></div><p>Lower-berth swaps are matched automatically.</p></article>
@@ -227,10 +227,7 @@ footer{background:var(--navy);color:var(--dmut);padding:2rem 0 2.6rem;font-size:
         <div class="prog" aria-hidden="true"><i class="on"></i><i></i></div>
         <fieldset id="s1"><legend class="sr" style="position:absolute;left:-9999px">Your journey</legend>
           <div class="grid">
-            <div class="full"><label for="train">Your train</label><select id="train" name="train" required><option value="">Choose your train</option>
-              <optgroup label="Rajdhani"><option data-f="Prayagraj Jn" data-t="New Delhi">12423 Dibrugarh Rajdhani (Prayagraj → New Delhi)</option><option data-f="New Delhi" data-t="Prayagraj Jn">12424 Dibrugarh Rajdhani (New Delhi → Prayagraj)</option></optgroup>
-              <optgroup label="Vande Bharat"><option data-f="Prayagraj Jn" data-t="New Delhi">22435 Vande Bharat (Prayagraj → New Delhi)</option><option data-f="New Delhi" data-t="Prayagraj Jn">22436 Vande Bharat (New Delhi → Prayagraj)</option></optgroup>
-              <option>Another premium train on this route</option></select></div>
+            <div class="full"><label for="train">Your train</label><input id="train" name="train" type="text" list="trains" required pattern=".*[0-9]{5}.*" title="Include the 5-digit train number, e.g. 12423" placeholder="Train number, e.g. 12423" autocomplete="off"><datalist id="trains"><option value="12423 Dibrugarh Rajdhani (Prayagraj → New Delhi)"><option value="12424 Dibrugarh Rajdhani (New Delhi → Prayagraj)"><option value="22435 Vande Bharat (Prayagraj → New Delhi)"><option value="22436 Vande Bharat (New Delhi → Prayagraj)"></datalist><p class="hint">Any train works. Type the 5-digit number or pick a suggestion.</p></div>
             <div><label for="date">Date of journey</label><input id="date" name="date" type="date" required></div>
             <div><label for="seat">Coach and berth</label><input id="seat" name="seat" type="text" placeholder="B2 / 45 or C3 / 45"></div>
             <div class="full"><label for="cls">Class</label><select id="cls" name="cls" required><option value="">Choose</option><option>1AC</option><option>2AC</option><option>3AC</option><option>Chair car (CC)</option><option>Executive chair (EC)</option></select></div>
@@ -310,7 +307,8 @@ function go(n){S.forEach((s,i)=>s.hidden=i!==n);document.querySelectorAll('.prog
 $('next').onclick=()=>{for(const el of S[0].querySelectorAll('input,select')){if(!el.checkValidity()){el.reportValidity();return}}go(1)};
 $('back').onclick=()=>go(0);
 [E.from,E.to].forEach(x=>x.oninput=()=>x.dataset.u=1);
-E.train.onchange=()=>{const o=E.train.selectedOptions[0];if(!E.from.dataset.u)E.from.value=o.dataset.f||'';if(!E.to.dataset.u)E.to.value=o.dataset.t||''};
+const ST={12423:['Prayagraj Jn','New Delhi'],12424:['New Delhi','Prayagraj Jn'],22435:['Prayagraj Jn','New Delhi'],22436:['New Delhi','Prayagraj Jn']};
+E.train.oninput=()=>{const m=E.train.value.match(/\b\d{5}\b/),v=m&&ST[m[0]];if(v){if(!E.from.dataset.u)E.from.value=v[0];if(!E.to.dataset.u)E.to.value=v[1]}};
 E.seat.onchange=()=>{const c={H:'1AC',A:'2AC',B:'3AC',C:'Chair car (CC)',E:'Executive chair (EC)'}[E.seat.value.trim().charAt(0).toUpperCase()];if(c&&!E.cls.value)E.cls.value=c};
 f.onsubmit=async e=>{
   e.preventDefault();msg.className='';msg.textContent='';
